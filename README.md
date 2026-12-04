@@ -149,6 +149,13 @@ parity term, hand-computed scalar toys, continuity across the Σ boundary). Chec
 `ladder.csv` (per-rung WBIC values), figures. Sweeps: `runs/<sweep>/<point>/…` and `summary.csv`.
 `--wandb` (`wandb.enabled: true`, `uv sync --extra wandb`) logs the training scalars live; off by default.
 
+**Storage on the Windows workstation.** There `runs/` is a directory junction to
+`D:\research-data\muon-llc\runs`, so outputs land on D: while every relative `runs/...` path keeps
+working. Git ignores it, and a fresh clone gets a plain `runs/` directory. To recreate it, from the
+repo root: `New-Item -ItemType Junction -Path runs -Target D:\research-data\muon-llc\runs`. To remove
+only the link, use `(Get-Item runs).Delete()`; a recursive delete can follow the junction and erase
+the data on D:.
+
 ## GPU notes
 
 `torch` from PyPI ships CUDA 12.x wheels on Linux, so `uv sync` on the vast.ai box is enough (check
